@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology · Event deduplication</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap row">
+    <strong class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <rect x="0" y="0" width="30" height="30" rx="8" fill="#14685f"/>
+      <path d="M6 21V9l9 9 9-9v12" stroke="#b5f1ce" stroke-width="3" fill="none"/>
+    </svg>Methodology</strong>
+    <span class="meta">JavaScript practice</span>
+  </div></header>
+  <main class="wrap">
+    <div class="eyebrow">01 &nbsp; / &nbsp; Sets and arrays</div>
+    <h1>Filter duplicate events</h1>
+    <p class="intro">A delivery service retries failed messages. Return each event ID once, in the order it first arrived.
+      IDs are case-sensitive.</p>
+    <section class="grid" aria-label="Practice workspace">
+      <div class="editor">
+        <div class="row toolbar">
+          <label for="variant">Load example</label>
+          <select id="variant">
+            <option value="scan">Repeated scan</option>
+            <option value="adjacent">Adjacent check</option>
+            <option value="indexed">Set lookup</option>
+          </select>
+        </div>
+        <div class="code">
+          <pre id="lines" aria-hidden="true"></pre>
+          <textarea id="source" aria-label="Edit JavaScript" maxlength="12000" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        </div>
+        <div class="row controls">
+          <button type="button" id="reset">Reset example</button>
+          <button type="button" id="run"><span aria-hidden="true">▶</span> Run checks</button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite" aria-atomic="true">
+        <div class="row"><span class="eyebrow">Feedback</span><span id="count"></span></div>
+        <h2 id="title">Checking the batch…</h2>
+        <p id="hint"></p>
+        <div id="detail"></div>
+      </div>
+    </section>
+    <details id="cases"><summary>Inspect test cases</summary><div id="results"></div></details>
+    <footer>Runs locally in a web worker with a four-second limit. Only run code you trust.</footer>
+  </main>
+</body>
+</html>
